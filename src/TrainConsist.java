@@ -1,12 +1,14 @@
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedList; // Added for UC4
+import java.util.LinkedList;
+import java.util.LinkedHashSet; // Added for UC5
 import java.util.List;
 import java.util.Set;
 public class TrainConsist {
     private static List<String> passengerBogies = new ArrayList<>();
     private static Set<String> bogieIds = new HashSet<>();
     private static LinkedList<String> trainChain = new LinkedList<>();
+    private static Set<String> trainFormation = new LinkedHashSet<>();
 
     public static void main(String[] args) {
         // UC1: Initialize Train and Display Consist Summary
@@ -22,6 +24,7 @@ public class TrainConsist {
         uc2();
         uc3();
         uc4();
+        uc5();
     }
     public static void uc2() {
         System.out.println("=== UC2: Passenger Bogie Operations ===");
@@ -52,8 +55,6 @@ public class TrainConsist {
     }
     public static void uc3() {
         System.out.println("=== UC3: Unique Bogie ID Tracking ===");
-
-        // 1. Adding Bogie IDs (including an intentional duplicate)
         System.out.println("Registering Bogie IDs: BG101, BG102, BG101 (duplicate), BG103");
 
         bogieIds.add("BG101");
@@ -62,7 +63,6 @@ public class TrainConsist {
         bogieIds.add("BG103");
 
         // 2. Display the Set
-        // Notice that "BG101" appears only once and the order may vary from insertion.
         System.out.println("Registered Unique IDs: " + bogieIds);
 
         // 3. Verification of size
@@ -87,7 +87,6 @@ public class TrainConsist {
         System.out.println("Initial Chain: " + trainChain);
 
         // 2. Inserting in the middle (Pantry Car at position 2)
-        // LinkedList handles this by updating pointers, not shifting the whole array
         System.out.println("Action: Inserting 'Pantry Car' at index 2...");
         trainChain.add(2, "Pantry Car");
         System.out.println("Updated Chain: " + trainChain);
@@ -102,6 +101,29 @@ public class TrainConsist {
         // 4. Final state display
         System.out.println("Final Ordered Consist: " + trainChain);
         System.out.println("Current length: " + trainChain.size() + " units.");
+        System.out.println("------------------------------------\n");
+    }
+    public static void uc5() {
+        System.out.println("=== UC5: Unique Ordered Formation (LinkedHashSet) ===");
+
+        // 1. Attaching bogies in a specific sequence
+        System.out.println("Action: Attaching Engine, Sleeper, Cargo, Guard...");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
+
+        // 2. Attempting to add a duplicate
+        System.out.println("Action: Attempting to attach duplicate 'Sleeper'...");
+        boolean isAdded = trainFormation.add("Sleeper");
+
+        if (!isAdded) {
+            System.out.println("System Alert: Duplicate bogie detected! Attachment rejected.");
+        }
+
+        // 3. Display the formation
+        System.out.println("Final Train Formation: " + trainFormation);
+        System.out.println("Total Units in Formation: " + trainFormation.size());
         System.out.println("------------------------------------\n");
     }
 }
