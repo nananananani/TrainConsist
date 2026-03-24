@@ -1,14 +1,17 @@
 import java.util.ArrayList;
+import java.util.HashMap; // Added for UC6
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.LinkedHashSet; // Added for UC5
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map; // Added for UC6
 import java.util.Set;
 public class TrainConsist {
     private static List<String> passengerBogies = new ArrayList<>();
     private static Set<String> bogieIds = new HashSet<>();
     private static LinkedList<String> trainChain = new LinkedList<>();
     private static Set<String> trainFormation = new LinkedHashSet<>();
+    private static Map<String, Integer> bogieCapacities = new HashMap<>();
 
     public static void main(String[] args) {
         // UC1: Initialize Train and Display Consist Summary
@@ -25,6 +28,7 @@ public class TrainConsist {
         uc3();
         uc4();
         uc5();
+        uc6();
     }
     public static void uc2() {
         System.out.println("=== UC2: Passenger Bogie Operations ===");
@@ -124,6 +128,28 @@ public class TrainConsist {
         // 3. Display the formation
         System.out.println("Final Train Formation: " + trainFormation);
         System.out.println("Total Units in Formation: " + trainFormation.size());
+        System.out.println("------------------------------------\n");
+    }
+    public static void uc6() {
+        System.out.println("=== UC6: Bogie Capacity Mapping (HashMap) ===");
+
+        // 1. Mapping Bogies to Capacities using put(K, V)
+        bogieCapacities.put("Sleeper", 72);
+        bogieCapacities.put("AC Chair", 56);
+        bogieCapacities.put("First Class", 24);
+        bogieCapacities.put("Cargo", 500);
+
+        System.out.println("Action: Capacities registered for all bogie types.");
+
+        // 2. Iterating through the Map using entrySet()
+        System.out.println("\n--- Detailed Bogie Inventory ---");
+        for (Map.Entry<String, Integer> entry : bogieCapacities.entrySet()) {
+            System.out.println("Bogie Type: " + entry.getKey() + " | Capacity: " + entry.getValue());
+        }
+
+        // 3. Fast Lookup Example
+        String searchBogie = "Sleeper";
+        System.out.println("\nQuick Lookup: Capacity of '" + searchBogie + "' is " + bogieCapacities.get(searchBogie) + " seats.");
         System.out.println("------------------------------------\n");
     }
 }
