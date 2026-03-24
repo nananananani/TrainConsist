@@ -1,10 +1,12 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedList; // Added for UC4
 import java.util.List;
 import java.util.Set;
 public class TrainConsist {
     private static List<String> passengerBogies = new ArrayList<>();
     private static Set<String> bogieIds = new HashSet<>();
+    private static LinkedList<String> trainChain = new LinkedList<>();
 
     public static void main(String[] args) {
         // UC1: Initialize Train and Display Consist Summary
@@ -19,6 +21,7 @@ public class TrainConsist {
         System.out.println("------------------------------------");
         uc2();
         uc3();
+        uc4();
     }
     public static void uc2() {
         System.out.println("=== UC2: Passenger Bogie Operations ===");
@@ -69,6 +72,36 @@ public class TrainConsist {
             System.out.println("System Note: Duplicate IDs were detected and filtered automatically.");
         }
 
+        System.out.println("------------------------------------\n");
+    }
+    public static void uc4() {
+        System.out.println("=== UC4: Ordered Train Chaining (LinkedList) ===");
+
+        // 1. Initial Chaining (addLast is the default for a train growing backwards)
+        trainChain.add("Engine");
+        trainChain.add("Sleeper");
+        trainChain.add("AC");
+        trainChain.add("Cargo");
+        trainChain.addLast("Guard"); // Explicitly adding to the end
+
+        System.out.println("Initial Chain: " + trainChain);
+
+        // 2. Inserting in the middle (Pantry Car at position 2)
+        // LinkedList handles this by updating pointers, not shifting the whole array
+        System.out.println("Action: Inserting 'Pantry Car' at index 2...");
+        trainChain.add(2, "Pantry Car");
+        System.out.println("Updated Chain: " + trainChain);
+
+        // 3. Removing from ends (Detach Engine and Guard for maintenance)
+        System.out.println("Action: Detaching first and last units...");
+        String detachedFirst = trainChain.removeFirst();
+        String detachedLast = trainChain.removeLast();
+
+        System.out.println("Detached: " + detachedFirst + " and " + detachedLast);
+
+        // 4. Final state display
+        System.out.println("Final Ordered Consist: " + trainChain);
+        System.out.println("Current length: " + trainChain.size() + " units.");
         System.out.println("------------------------------------\n");
     }
 }
