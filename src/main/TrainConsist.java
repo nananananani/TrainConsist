@@ -14,10 +14,13 @@ import java.util.regex.Matcher;
 class Bogie {
     String type;
     int capacity;
-    String cargo; // New field for UC12
+    String cargo;
 
-    // Constructor for Passenger Bogies
-    public Bogie(String type, int capacity) {
+    // Updated Constructor for UC14
+    public Bogie(String type, int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than zero for " + type);
+        }
         this.type = type;
         this.capacity = capacity;
         this.cargo = "Passengers";
@@ -32,7 +35,13 @@ class Bogie {
 
     @Override
     public String toString() {
-        return type + " [Cargo: " + cargo + "]";
+        return type + " (" + capacity + " seats)";
+    }
+}
+// UC14: Custom Exception Class
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
     }
 }
 public class TrainConsist {
@@ -43,7 +52,7 @@ public class TrainConsist {
     private static Set<String> trainFormation = new LinkedHashSet<>();
     private static Map<String, Integer> bogieCapacities = new HashMap<>();
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InvalidCapacityException{
         // UC1: Initialize System
         System.out.println("=== Train Consist Management App ===");
         System.out.println("Initializing system...");
@@ -63,10 +72,11 @@ public class TrainConsist {
         validateTrainData();          //UC11
         checkSafetyCompliance();      //UC12
         comparePerformance();         //UC13
+        handleInvalidCapacity();      //UC14
     }
 
     // UC2: Basic List Operations
-    public static void addPassengerBogiesToTrain() {
+    public static void addPassengerBogiesToTrain() throws InvalidCapacityException{
         System.out.println("=== UC2: Passenger Bogie Operations ===");
         passengerBogies.add("Sleeper");
         passengerBogies.add("AC Chair");
@@ -80,7 +90,7 @@ public class TrainConsist {
     }
 
     // UC3: Unique IDs (HashSet)
-    public static void trackUniqueBogieIDs() {
+    public static void trackUniqueBogieIDs() throws InvalidCapacityException {
         System.out.println("=== UC3: Unique Bogie ID Tracking ===");
         bogieIds.add("BG101");
         bogieIds.add("BG102");
@@ -90,7 +100,7 @@ public class TrainConsist {
     }
 
     // UC4: Chaining (LinkedList)
-    public static void maintainOrderedBogieIDs() {
+    public static void maintainOrderedBogieIDs() throws InvalidCapacityException {
         System.out.println("=== UC4: Ordered Train Chaining (LinkedList) ===");
         trainChain.add("Engine");
         trainChain.add("Sleeper");
@@ -101,7 +111,7 @@ public class TrainConsist {
     }
 
     // UC5: Insertion Order (LinkedHashSet)
-    public static void preserveInsertionOrder() {
+    public static void preserveInsertionOrder() throws InvalidCapacityException {
         System.out.println("=== UC5: Unique Ordered Formation (LinkedHashSet) ===");
         trainFormation.add("Engine");
         trainFormation.add("Sleeper");
@@ -111,7 +121,7 @@ public class TrainConsist {
     }
 
     // UC6: Key-Value Mapping (HashMap)
-    public static void mapBogietoCapacity() {
+    public static void mapBogietoCapacity() throws InvalidCapacityException{
         System.out.println("=== UC6: Bogie Capacity Mapping (HashMap) ===");
         bogieCapacities.put("Sleeper", 72);
         bogieCapacities.put("AC Chair", 56);
@@ -124,7 +134,7 @@ public class TrainConsist {
     }
 
     // UC7: Custom Sorting (Comparator)
-    public static void sortBogiesbyCapacity() {
+    public static void sortBogiesbyCapacity() throws InvalidCapacityException {
         System.out.println("=== UC7: Sort Bogies by Capacity (Comparator) ===");
         List<Bogie> list = new ArrayList<>();
         list.add(new Bogie("Sleeper", 72));
@@ -141,7 +151,7 @@ public class TrainConsist {
     }
 
     // UC8: Filtering (Streams)
-    public static void filterPassengerBogies() {
+    public static void filterPassengerBogies() throws InvalidCapacityException{
         System.out.println("=== UC8: Filter Passenger Bogies (Streams) ===");
         List<Bogie> allBogies = new ArrayList<>();
         allBogies.add(new Bogie("Sleeper", 72));
@@ -159,7 +169,7 @@ public class TrainConsist {
         System.out.println("------------------------------------\n");
     }
     // UC9: Group Bogies by Type (Collectors.groupingBy)
-    public static void groupBogiesByType() {
+    public static void groupBogiesByType() throws InvalidCapacityException {
         System.out.println("=== UC9: Group Bogies by Type (Collectors.groupingBy) ===");
 
         List<Bogie> allBogies = new ArrayList<>();
@@ -185,7 +195,7 @@ public class TrainConsist {
         System.out.println("------------------------------------\n");
     }
     // UC10: Count Total Seats in Train (reduce)
-    public static void countTotalSeats() {
+    public static void countTotalSeats() throws InvalidCapacityException {
         System.out.println("=== UC10: Total Train Capacity (reduce) ===");
         List<Bogie> allBogies = new ArrayList<>();
         allBogies.add(new Bogie("Sleeper", 72));
@@ -206,7 +216,7 @@ public class TrainConsist {
         System.out.println("------------------------------------\n");
     }
     // UC11: Validate Train ID & Cargo Codes (Regex)
-    public static void validateTrainData() {
+    public static void validateTrainData() throws InvalidCapacityException {
         System.out.println("=== UC11: Train Data Validation (Regex) ===");
         String trainIdRegex = "TRN-\\d{4}";
         String cargoCodeRegex = "PET-[A-Z]{2}";
@@ -237,7 +247,7 @@ public class TrainConsist {
         System.out.println("------------------------------------\n");
     }
     // UC12: Safety Compliance Check for Goods Bogies (allMatch)
-    public static void checkSafetyCompliance() {
+    public static void checkSafetyCompliance() throws InvalidCapacityException{
         System.out.println("=== UC12: Safety Compliance Check (allMatch) ===");
 
         List<Bogie> goodsConsist = new ArrayList<>();
@@ -267,7 +277,7 @@ public class TrainConsist {
         System.out.println("------------------------------------\n");
     }
     // UC13: Performance Comparison (Loops vs Streams)
-    public static void comparePerformance() {
+    public static void comparePerformance() throws InvalidCapacityException {
         System.out.println("=== UC13: Performance Comparison (Loops vs Streams) ===");
         List<Bogie> largeConsist = new ArrayList<>();
         for (int i = 0; i < 1000; i++) {
@@ -306,6 +316,34 @@ public class TrainConsist {
         } else {
             System.out.println("\nResult: Stream API was faster by " + (loopDuration - streamDuration) + " ns");
         }
+        System.out.println("------------------------------------\n");
+    }
+    // UC14: Handle Invalid Bogie Capacity (Custom Exception)
+    public static void handleInvalidCapacity()  {
+        System.out.println("=== UC14: Custom Exception Handling (Fail-Fast) ===");
+
+        try {
+            System.out.println("Attempting to create valid bogie: Sleeper (72 seats)...");
+            Bogie validBogie = new Bogie("Sleeper", 72);
+            System.out.println("Successfully created: " + validBogie);
+
+            System.out.println("\nAttempting to create invalid bogie: AC Chair (-10 seats)...");
+
+            Bogie invalidBogie = new Bogie("AC Chair", -10);
+            System.out.println("This should not be printed.");
+
+        } catch (InvalidCapacityException e) {
+            System.err.println("VALIDATION ERROR: " + e.getMessage());
+        }
+
+        try {
+            System.out.println("\nAttempting to create invalid bogie: First Class (0 seats)...");
+            Bogie zeroBogie = new Bogie("First Class", 0);
+        } catch (InvalidCapacityException e) {
+            System.err.println("VALIDATION ERROR: " + e.getMessage());
+        }
+
+        System.out.println("\nSystem Status: Handled all validation errors safely. Continuing...");
         System.out.println("------------------------------------\n");
     }
 }
