@@ -62,6 +62,7 @@ public class TrainConsist {
         countTotalSeats();            //UC10
         validateTrainData();          //UC11
         checkSafetyCompliance();      //UC12
+        comparePerformance();         //UC13
     }
 
     // UC2: Basic List Operations
@@ -263,6 +264,48 @@ public class TrainConsist {
 
         boolean emptySafe = new ArrayList<Bogie>().stream().allMatch(b -> false);
         System.out.println("Verification: Empty consist is safe by default: " + emptySafe);
+        System.out.println("------------------------------------\n");
+    }
+    // UC13: Performance Comparison (Loops vs Streams)
+    public static void comparePerformance() {
+        System.out.println("=== UC13: Performance Comparison (Loops vs Streams) ===");
+        List<Bogie> largeConsist = new ArrayList<>();
+        for (int i = 0; i < 1000; i++) {
+            largeConsist.add(new Bogie("Sleeper", 72));
+            largeConsist.add(new Bogie("AC Chair", 56));
+            largeConsist.add(new Bogie("First Class", 24));
+        }
+
+        int threshold = 60;
+        long loopStart = System.nanoTime();
+        List<Bogie> loopFiltered = new ArrayList<>();
+        for (Bogie b : largeConsist) {
+            if (b.capacity > threshold) {
+                loopFiltered.add(b);
+            }
+        }
+        long loopEnd = System.nanoTime();
+        long loopDuration = loopEnd - loopStart;
+
+        long streamStart = System.nanoTime();
+        List<Bogie> streamFiltered = largeConsist.stream()
+                .filter(b -> b.capacity > threshold)
+                .collect(Collectors.toList());
+        long streamEnd = System.nanoTime();
+        long streamDuration = streamEnd - streamStart;
+
+        System.out.println("--- Benchmark Results (1000+ Bogies) ---");
+        System.out.println("Loop Result Count: " + loopFiltered.size());
+        System.out.println("Stream Result Count: " + streamFiltered.size());
+
+        System.out.println("\nLoop Execution Time   : " + loopDuration + " ns");
+        System.out.println("Stream Execution Time : " + streamDuration + " ns");
+
+        if (loopDuration < streamDuration) {
+            System.out.println("\nResult: Traditional Loop was faster by " + (streamDuration - loopDuration) + " ns");
+        } else {
+            System.out.println("\nResult: Stream API was faster by " + (loopDuration - streamDuration) + " ns");
+        }
         System.out.println("------------------------------------\n");
     }
 }
