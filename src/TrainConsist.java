@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map; // Added for UC6
 import java.util.Set;
 import java.util.Comparator;
+import java.util.stream.Collectors;
 class Bogie {
     String type;
     int capacity;
@@ -43,6 +44,7 @@ public class TrainConsist {
         preserveInsertionOrder();
         mapBogietoCapacity();
         sortBogiesbyCapacity();
+        filterPassengerBogies();
     }
     public static void addPassengerBogiesToTrain() {
         System.out.println("=== UC2: Passenger Bogie Operations ===");
@@ -189,6 +191,39 @@ public class TrainConsist {
         for (Bogie b : passengerList) {
             System.out.println("-> " + b);
         }
+        System.out.println("------------------------------------\n");
+    }// Add this!
+
+    public static void filterPassengerBogies() {
+        System.out.println("=== UC8: Filter Passenger Bogies (Streams) ===");
+
+        // 1. We reuse the idea from UC7 - a list of Bogie objects
+        List<Bogie> allBogies = new ArrayList<>();
+        allBogies.add(new Bogie("Sleeper", 72));
+        allBogies.add(new Bogie("AC Chair", 56));
+        allBogies.add(new Bogie("First Class", 24));
+        allBogies.add(new Bogie("General", 90));
+
+        System.out.println("Original Consist: " + allBogies);
+
+        // 2. The Stream Pipeline (The Magic Pipe)
+        // Goal: Only keep bogies where capacity > 60
+        int threshold = 60;
+        List<Bogie> highCapacityBogies = allBogies.stream()
+                .filter(b -> b.capacity > threshold) // The "Gatekeeper" condition
+                .collect(Collectors.toList());      // Catching the results in a new list
+
+        // 3. Displaying the results
+        System.out.println("Action: Filtering bogies with capacity > " + threshold + "...");
+
+        if (highCapacityBogies.isEmpty()) {
+            System.out.println("Result: No bogies matched the criteria.");
+        } else {
+            System.out.println("Filtered High-Capacity Bogies: " + highCapacityBogies);
+        }
+
+        // 4. Proving the original list is unchanged (Integrity Check)
+        System.out.println("Verification: Original list still has " + allBogies.size() + " bogies.");
         System.out.println("------------------------------------\n");
     }
 }
