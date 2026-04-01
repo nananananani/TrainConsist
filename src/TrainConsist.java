@@ -6,6 +6,19 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map; // Added for UC6
 import java.util.Set;
+import java.util.Comparator;
+class Bogie {
+    String type;
+    int capacity;
+    Bogie(String type, int capacity) {
+        this.type = type;
+        this.capacity = capacity;
+    }
+    @Override
+    public String toString() {
+        return type + " (" + capacity + " seats)";
+    }
+}
 public class TrainConsist {
     private static List<String> passengerBogies = new ArrayList<>();
     private static Set<String> bogieIds = new HashSet<>();
@@ -24,13 +37,14 @@ public class TrainConsist {
 
         System.out.println("\nReady for further operations...");
         System.out.println("------------------------------------");
-        uc2();
-        uc3();
-        uc4();
-        uc5();
-        uc6();
+        addPassengerBogiesToTrain();
+        trackUniqueBogieIDs();
+        maintainOrderedBogieIDs();
+        preserveInsertionOrder();
+        mapBogietoCapacity();
+        sortBogiesbyCapacity();
     }
-    public static void uc2() {
+    public static void addPassengerBogiesToTrain() {
         System.out.println("=== UC2: Passenger Bogie Operations ===");
 
         // 1. Adding bogies
@@ -57,7 +71,7 @@ public class TrainConsist {
         System.out.println("Final Consist State: " + passengerBogies);
         System.out.println("------------------------------------\n");
     }
-    public static void uc3() {
+    public static void trackUniqueBogieIDs() {
         System.out.println("=== UC3: Unique Bogie ID Tracking ===");
         System.out.println("Registering Bogie IDs: BG101, BG102, BG101 (duplicate), BG103");
 
@@ -78,7 +92,7 @@ public class TrainConsist {
 
         System.out.println("------------------------------------\n");
     }
-    public static void uc4() {
+    public static void maintainOrderedBogieIDs() {
         System.out.println("=== UC4: Ordered Train Chaining (LinkedList) ===");
 
         // 1. Initial Chaining (addLast is the default for a train growing backwards)
@@ -107,7 +121,7 @@ public class TrainConsist {
         System.out.println("Current length: " + trainChain.size() + " units.");
         System.out.println("------------------------------------\n");
     }
-    public static void uc5() {
+    public static void preserveInsertionOrder() {
         System.out.println("=== UC5: Unique Ordered Formation (LinkedHashSet) ===");
 
         // 1. Attaching bogies in a specific sequence
@@ -130,7 +144,7 @@ public class TrainConsist {
         System.out.println("Total Units in Formation: " + trainFormation.size());
         System.out.println("------------------------------------\n");
     }
-    public static void uc6() {
+    public static void mapBogietoCapacity() {
         System.out.println("=== UC6: Bogie Capacity Mapping (HashMap) ===");
 
         // 1. Mapping Bogies to Capacities using put(K, V)
@@ -150,6 +164,31 @@ public class TrainConsist {
         // 3. Fast Lookup Example
         String searchBogie = "Sleeper";
         System.out.println("\nQuick Lookup: Capacity of '" + searchBogie + "' is " + bogieCapacities.get(searchBogie) + " seats.");
+        System.out.println("------------------------------------\n");
+    }// Add this to your imports at the top!
+
+    public static void  sortBogiesbyCapacity() {
+        System.out.println("=== UC7: Sort Bogies by Capacity (Comparator) ===");
+
+        // 1. Create a List of Bogie OBJECTS (Not just Strings anymore!)
+        List<Bogie> passengerList = new ArrayList<>();
+
+        // 2. Add the Bogies to our list
+        passengerList.add(new Bogie("Sleeper", 72));
+        passengerList.add(new Bogie("AC Chair", 56));
+        passengerList.add(new Bogie("First Class", 24));
+
+        System.out.println("Before Sorting: " + passengerList);
+
+        // 3. The Comparator "Sorting Hat"
+        // We tell it: "Compare these using the 'capacity' number"
+        passengerList.sort(Comparator.comparingInt(b -> b.capacity));
+
+        // 4. Display the results
+        System.out.println("After Sorting (Lowest to Highest Capacity):");
+        for (Bogie b : passengerList) {
+            System.out.println("-> " + b);
+        }
         System.out.println("------------------------------------\n");
     }
 }
