@@ -14,18 +14,27 @@ import java.util.regex.Matcher;
 class Bogie {
     String type;
     int capacity;
+    String cargo; // New field for UC12
 
+    // Constructor for Passenger Bogies
     public Bogie(String type, int capacity) {
         this.type = type;
         this.capacity = capacity;
+        this.cargo = "Passengers";
+    }
+
+    // Constructor for Goods Bogies
+    public Bogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+        this.capacity = 0;
     }
 
     @Override
     public String toString() {
-        return type + " (" + capacity + " seats)";
+        return type + " [Cargo: " + cargo + "]";
     }
 }
-
 public class TrainConsist {
     // Shared data structures for UC2 - UC6
     private static List<String> passengerBogies = new ArrayList<>();
@@ -52,6 +61,7 @@ public class TrainConsist {
         groupBogiesByType();          //UC9
         countTotalSeats();            //UC10
         validateTrainData();          //UC11
+        checkSafetyCompliance();      //UC12
     }
 
     // UC2: Basic List Operations
@@ -218,11 +228,41 @@ public class TrainConsist {
         for (String code : testCargoCodes) {
             Matcher matcher = cargoPattern.matcher(code);
             if (matcher.matches()) {
-                System.out.println("✔ Valid: " + code);
+                System.out.println("Valid: " + code);
             } else {
-                System.out.println("❌ Invalid: " + code + " (Expected format: PET-XX)");
+                System.out.println("Invalid: " + code + " (Expected format: PET-XX)");
             }
         }
+        System.out.println("------------------------------------\n");
+    }
+    // UC12: Safety Compliance Check for Goods Bogies (allMatch)
+    public static void checkSafetyCompliance() {
+        System.out.println("=== UC12: Safety Compliance Check (allMatch) ===");
+
+        List<Bogie> goodsConsist = new ArrayList<>();
+        goodsConsist.add(new Bogie("Open", "Coal"));
+        goodsConsist.add(new Bogie("Box", "Grain"));
+        goodsConsist.add(new Bogie("Cylindrical", "Petroleum")); // Valid
+        goodsConsist.add(new Bogie("Cylindrical", "Petroleum")); // Valid
+
+        System.out.println("Inspecting Goods Consist: " + goodsConsist);
+
+        boolean isSafe = goodsConsist.stream().allMatch(b -> {
+            if (b.type.equals("Cylindrical")) {
+                return b.cargo.equals("Petroleum");
+            }
+            return true;
+        });
+
+        System.out.println("\n--- Safety Inspection Report ---");
+        if (isSafe) {
+            System.out.println("STATUS: SECURE. All goods bogies comply with safety protocols.");
+        } else {
+            System.out.println("ALERT: UNSAFE! Cylindrical bogies detected with non-petroleum cargo.");
+        }
+
+        boolean emptySafe = new ArrayList<Bogie>().stream().allMatch(b -> false);
+        System.out.println("Verification: Empty consist is safe by default: " + emptySafe);
         System.out.println("------------------------------------\n");
     }
 }
