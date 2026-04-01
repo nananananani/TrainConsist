@@ -8,11 +8,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Comparator;
 import java.util.stream.Collectors;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
-/**
- * UC7 & UC8 Helper Class
- * This class represents a physical train unit with a name and seat count.
- */
 class Bogie {
     String type;
     int capacity;
@@ -53,6 +51,7 @@ public class TrainConsist {
         filterPassengerBogies();      // UC8
         groupBogiesByType();          //UC9
         countTotalSeats();            //UC10
+        validateTrainData();          //UC11
     }
 
     // UC2: Basic List Operations
@@ -193,6 +192,37 @@ public class TrainConsist {
         System.out.println("Total Passenger Bogies: " + allBogies.size());
         System.out.println("Total Train Seating Capacity: " + totalSeats + " seats");
         System.out.println("Verification: Original list integrity maintained (" + allBogies.size() + " units).");
+        System.out.println("------------------------------------\n");
+    }
+    // UC11: Validate Train ID & Cargo Codes (Regex)
+    public static void validateTrainData() {
+        System.out.println("=== UC11: Train Data Validation (Regex) ===");
+        String trainIdRegex = "TRN-\\d{4}";
+        String cargoCodeRegex = "PET-[A-Z]{2}";
+        String[] testTrainIds = {"TRN-1234", "TRN12", "TRN-123", "TRN-ABCD"};
+        String[] testCargoCodes = {"PET-AB", "PET-ab", "PET123", "GAS-XY"};
+        Pattern trainPattern = Pattern.compile(trainIdRegex);
+        Pattern cargoPattern = Pattern.compile(cargoCodeRegex);
+
+        System.out.println("--- Validating Train IDs ---");
+        for (String id : testTrainIds) {
+            Matcher matcher = trainPattern.matcher(id);
+            if (matcher.matches()) {
+                System.out.println("✔ Valid: " + id);
+            } else {
+                System.out.println("❌ Invalid: " + id + " (Expected format: TRN-0000)");
+            }
+        }
+
+        System.out.println("\n--- Validating Cargo Codes ---");
+        for (String code : testCargoCodes) {
+            Matcher matcher = cargoPattern.matcher(code);
+            if (matcher.matches()) {
+                System.out.println("✔ Valid: " + code);
+            } else {
+                System.out.println("❌ Invalid: " + code + " (Expected format: PET-XX)");
+            }
+        }
         System.out.println("------------------------------------\n");
     }
 }
