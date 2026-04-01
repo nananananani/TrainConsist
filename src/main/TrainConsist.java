@@ -1,0 +1,176 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Comparator;
+import java.util.stream.Collectors;
+
+/**
+ * UC7 & UC8 Helper Class
+ * This class represents a physical train unit with a name and seat count.
+ */
+class Bogie {
+    String type;
+    int capacity;
+
+    public Bogie(String type, int capacity) {
+        this.type = type;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return type + " (" + capacity + " seats)";
+    }
+}
+
+public class TrainConsist {
+    // Shared data structures for UC2 - UC6
+    private static List<String> passengerBogies = new ArrayList<>();
+    private static Set<String> bogieIds = new HashSet<>();
+    private static LinkedList<String> trainChain = new LinkedList<>();
+    private static Set<String> trainFormation = new LinkedHashSet<>();
+    private static Map<String, Integer> bogieCapacities = new HashMap<>();
+
+    public static void main(String[] args) {
+        // UC1: Initialize System
+        System.out.println("=== Train Consist Management App ===");
+        System.out.println("Initializing system...");
+        System.out.println("Status: Train system online.");
+        System.out.println("------------------------------------");
+
+        // Execute all Use Cases
+        addPassengerBogiesToTrain(); // UC2
+        trackUniqueBogieIDs();        // UC3
+        maintainOrderedBogieIDs();    // UC4
+        preserveInsertionOrder();     // UC5
+        mapBogietoCapacity();         // UC6
+        sortBogiesbyCapacity();       // UC7
+        filterPassengerBogies();      // UC8
+        groupBogiesByType();          //UC9
+    }
+
+    // UC2: Basic List Operations
+    public static void addPassengerBogiesToTrain() {
+        System.out.println("=== UC2: Passenger Bogie Operations ===");
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
+
+        passengerBogies.remove("AC Chair");
+
+        System.out.println("Current Consist: " + passengerBogies);
+        System.out.println("Checking 'Sleeper': " + passengerBogies.contains("Sleeper"));
+        System.out.println("------------------------------------\n");
+    }
+
+    // UC3: Unique IDs (HashSet)
+    public static void trackUniqueBogieIDs() {
+        System.out.println("=== UC3: Unique Bogie ID Tracking ===");
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG101"); // Duplicate - ignored
+        System.out.println("Registered Unique IDs: " + bogieIds);
+        System.out.println("------------------------------------\n");
+    }
+
+    // UC4: Chaining (LinkedList)
+    public static void maintainOrderedBogieIDs() {
+        System.out.println("=== UC4: Ordered Train Chaining (LinkedList) ===");
+        trainChain.add("Engine");
+        trainChain.add("Sleeper");
+        trainChain.addLast("Guard");
+        trainChain.add(1, "Pantry Car");
+        System.out.println("Train Chain: " + trainChain);
+        System.out.println("------------------------------------\n");
+    }
+
+    // UC5: Insertion Order (LinkedHashSet)
+    public static void preserveInsertionOrder() {
+        System.out.println("=== UC5: Unique Ordered Formation (LinkedHashSet) ===");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        System.out.println("Ordered Formation: " + trainFormation);
+        System.out.println("------------------------------------\n");
+    }
+
+    // UC6: Key-Value Mapping (HashMap)
+    public static void mapBogietoCapacity() {
+        System.out.println("=== UC6: Bogie Capacity Mapping (HashMap) ===");
+        bogieCapacities.put("Sleeper", 72);
+        bogieCapacities.put("AC Chair", 56);
+        bogieCapacities.put("First Class", 24);
+
+        for (Map.Entry<String, Integer> entry : bogieCapacities.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue() + " seats");
+        }
+        System.out.println("------------------------------------\n");
+    }
+
+    // UC7: Custom Sorting (Comparator)
+    public static void sortBogiesbyCapacity() {
+        System.out.println("=== UC7: Sort Bogies by Capacity (Comparator) ===");
+        List<Bogie> list = new ArrayList<>();
+        list.add(new Bogie("Sleeper", 72));
+        list.add(new Bogie("First Class", 24));
+        list.add(new Bogie("AC Chair", 56));
+
+        System.out.println("Before Sorting: " + list);
+
+        // Sorting logic
+        list.sort(Comparator.comparingInt(b -> b.capacity));
+
+        System.out.println("After Sorting (Low to High): " + list);
+        System.out.println("------------------------------------\n");
+    }
+
+    // UC8: Filtering (Streams)
+    public static void filterPassengerBogies() {
+        System.out.println("=== UC8: Filter Passenger Bogies (Streams) ===");
+        List<Bogie> allBogies = new ArrayList<>();
+        allBogies.add(new Bogie("Sleeper", 72));
+        allBogies.add(new Bogie("AC Chair", 56));
+        allBogies.add(new Bogie("General", 90));
+
+        System.out.println("Original List: " + allBogies);
+        int threshold = 60;
+        List<Bogie> highCapacity = allBogies.stream()
+                .filter(b -> b.capacity > threshold)
+                .collect(Collectors.toList());
+
+        System.out.println("Bogies with > " + threshold + " seats: " + highCapacity);
+        System.out.println("Original list size check: " + allBogies.size());
+        System.out.println("------------------------------------\n");
+    }
+    // UC9: Group Bogies by Type (Collectors.groupingBy)
+    public static void groupBogiesByType() {
+        System.out.println("=== UC9: Group Bogies by Type (Collectors.groupingBy) ===");
+
+        List<Bogie> allBogies = new ArrayList<>();
+        allBogies.add(new Bogie("Sleeper", 72));
+        allBogies.add(new Bogie("AC Chair", 56));
+        allBogies.add(new Bogie("Sleeper", 72));    // Second Sleeper
+        allBogies.add(new Bogie("First Class", 24));
+        allBogies.add(new Bogie("AC Chair", 56));   // Second AC Chair
+
+        System.out.println("Original Flat List: " + allBogies);
+        Map<String, List<Bogie>> groupedBogies = allBogies.stream()
+                .collect(Collectors.groupingBy(b -> b.type));
+
+        System.out.println("\n--- Structured Train Consist Report ---");
+        groupedBogies.forEach((type, list) -> {
+            System.out.println("Type: [" + type + "] | Count: " + list.size());
+            for (Bogie b : list) {
+                System.out.println("   -> " + b);
+            }
+        });
+        System.out.println("\nVerification: Total unique categories found: " + groupedBogies.size());
+        System.out.println("Verification: Original list still has " + allBogies.size() + " bogies.");
+        System.out.println("------------------------------------\n");
+    }
+}
