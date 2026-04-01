@@ -52,6 +52,7 @@ public class TrainConsist {
         sortBogiesbyCapacity();       // UC7
         filterPassengerBogies();      // UC8
         groupBogiesByType();          //UC9
+        countTotalSeats();            //UC10
     }
 
     // UC2: Basic List Operations
@@ -171,6 +172,27 @@ public class TrainConsist {
         });
         System.out.println("\nVerification: Total unique categories found: " + groupedBogies.size());
         System.out.println("Verification: Original list still has " + allBogies.size() + " bogies.");
+        System.out.println("------------------------------------\n");
+    }
+    // UC10: Count Total Seats in Train (reduce)
+    public static void countTotalSeats() {
+        System.out.println("=== UC10: Total Train Capacity (reduce) ===");
+        List<Bogie> allBogies = new ArrayList<>();
+        allBogies.add(new Bogie("Sleeper", 72));
+        allBogies.add(new Bogie("AC Chair", 56));
+        allBogies.add(new Bogie("First Class", 24));
+        allBogies.add(new Bogie("General", 90));
+
+        System.out.println("Calculating capacity for: " + allBogies);
+
+        int totalSeats = allBogies.stream()
+                .map(b -> b.capacity)
+                .reduce(0, Integer::sum);
+
+        System.out.println("\n--- Operational Analytics ---");
+        System.out.println("Total Passenger Bogies: " + allBogies.size());
+        System.out.println("Total Train Seating Capacity: " + totalSeats + " seats");
+        System.out.println("Verification: Original list integrity maintained (" + allBogies.size() + " units).");
         System.out.println("------------------------------------\n");
     }
 }
